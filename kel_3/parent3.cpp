@@ -14,18 +14,46 @@ adr_parent3 alokasi_parent3(info_parent3 x) {
     p->info.kelas = x.kelas;
     p->next = NULL;
     p->child = NULL;
+    p->pesawat = NULL; // Initialize the pointer to the corresponding parent in kel_2 to NULL
     return p;
 }
 
 void insert_last_parent3(List_parent3 &L, adr_parent3 P) {
-
+    adr_parent3 q;
+    if (L.first == nullptr) {
+        L.first = P;
+    } else {
+        q = L.first;
+        while (q->next != nullptr) {
+            q = q->next;
+        }
+        q->next = P;
+    }
 }
 
 void delete_first_parent3(List_parent3 &L, adr_parent3 &P) {
-
+    if (L.first == nullptr) {
+        P = nullptr;
+    } else {
+        P = L.first;
+        L.first = P->next;
+        P->next = nullptr;
+    }
 }
 void delete_last_parent3(List_parent3 &L, adr_parent3 &P) {
-
+    if (L.first == nullptr) {
+        P = nullptr;
+    } else if (L.first->next == nullptr) {
+        P = L.first;
+        L.first = nullptr;
+    } else {
+        adr_parent3 q = L.first;
+        while (q->next->next != nullptr) {
+            q = q->next;
+        }
+        P = q->next;
+        q->next = nullptr;
+    }
 }
 void delete_parent3(List_parent3 &L, adr_parent3 &P) {
 
@@ -36,7 +64,9 @@ void print_list_parent3(List_parent3 L, bool all) {
 }
 adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x) {
     adr_parent3 p = L.first;
-
+    while (p != nullptr && p->info.id_penumpang != x.id_penumpang) {
+        p = p->next;
+    }
     return p;
 }
 
@@ -45,4 +75,10 @@ void add_child3(adr_parent3 &R, adr_child3 K) {
 }
 void remove_child3(adr_parent3 &R, adr_child3 &K) {
 
+}
+
+void set_pesawat_parent3(adr_parent3 &P, adr_parent2 pesawat) {
+    if (P != nullptr) {
+        P->pesawat = pesawat;
+    }
 }
