@@ -82,16 +82,13 @@ void print_list_child3(adr_parent3 R, bool all){
     }
     adr_child3 q = R->child;
     while (q != nullptr) {
-        cout << "  - " << q->info.id_bagasi << endl;
-        if (!all) {
-            break;
-        }
+        print_data(q->info, all);
         q = q->next;
     }
 }
 
 adr_child3 find_element_child3(adr_parent3 R, info_child3 x){
-        if (R == nullptr) {
+    if (R == nullptr) {
         return nullptr;
     }
     adr_child3 q = R->child;
