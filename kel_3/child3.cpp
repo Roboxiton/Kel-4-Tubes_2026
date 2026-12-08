@@ -1,9 +1,5 @@
 #include "child3.h"
-#include "parent.h"
-
-void create_list_child3(List_child3 &L){
-    L.first = nullptr
-}
+#include "parent3.h"
 
 adr_child3 alokasi_child3(info_child3 x){
     adr_child3 p = new elm_child3;
