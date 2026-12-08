@@ -71,10 +71,34 @@ adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x) {
 }
 
 void add_child3(adr_parent3 &R, adr_child3 K) {
-
+    
+    if (R->child == nullptr) {
+        R->child = K;
+    } else {
+        adr_child3 q;
+        q = R->child;
+        while (q->next != nullptr) {
+            q = q->next;
+        }
+        q->next = K;
+    }
 }
 void remove_child3(adr_parent3 &R, adr_child3 &K) {
-
+    if (R->child == nullptr) {
+        K = nullptr;
+    } else if (R->child == K) {
+        R->child = K->next;
+        K->next = nullptr;
+    } else {
+        adr_child3 q = R->child;
+        while (q->next != nullptr && q->next != K) {
+            q = q->next;
+        }
+        if (q->next == K) {
+            q->next = K->next;
+            K->next = nullptr;
+        }
+    }
 }
 
 void set_pesawat_parent3(adr_parent3 &P, adr_parent2 pesawat) {
