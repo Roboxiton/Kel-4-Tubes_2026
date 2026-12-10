@@ -33,7 +33,7 @@ void menu_3(List_parent3 &L_p3) {
 
         switch (pilihan) {
         case 1:
-         cout << "1. Insert PARENT Baru\n";
+        cout << "1. Insert PARENT Baru\n";
             break;
         case 2:
         cout << "2. Show List PARENT\n";

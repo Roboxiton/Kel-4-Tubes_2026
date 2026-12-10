@@ -3,7 +3,10 @@
 
 adr_child3 alokasi_child3(info_child3 x){
     adr_child3 p = new elm_child3;
-    p->info = x;
+    p->info.berat_bagasi = x.berat_bagasi;
+    p->info.deskripsi_bagasi = x.deskripsi_bagasi;
+    p->info.id_bagasi = x.id_bagasi;
+    p->info.jenis_bagasi = x.jenis_bagasi;
     p->next = nullptr;
     return p;
 }
