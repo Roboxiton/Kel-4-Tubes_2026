@@ -60,7 +60,15 @@ void delete_parent3(List_parent3 &L, adr_parent3 &P) {
 }
 
 void print_list_parent3(List_parent3 L, bool all) {
-
+    if (L.first == nullptr) {
+        cout << "  (tidak ada parent)" << endl;
+        return;
+    }
+    adr_parent3 q = L.first;
+    while (q != nullptr) {
+        print_data(q->info, all);
+        q = q->next;
+    }
 }
 adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x) {
     adr_parent3 p = L.first;
