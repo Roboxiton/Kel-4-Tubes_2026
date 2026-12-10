@@ -39,6 +39,7 @@ void delete_first_parent3(List_parent3 &L, adr_parent3 &P) {
         L.first = P->next;
         P->next = nullptr;
     }
+    delete P;
 }
 void delete_last_parent3(List_parent3 &L, adr_parent3 &P) {
     if (L.first == nullptr) {
@@ -54,9 +55,26 @@ void delete_last_parent3(List_parent3 &L, adr_parent3 &P) {
         P = q->next;
         q->next = nullptr;
     }
+    delete P;
 }
 void delete_parent3(List_parent3 &L, adr_parent3 &P) {
-
+    if (L.first == nullptr || P == nullptr) {
+        return;
+    }
+    if (L.first == P) {
+        L.first = P->next;
+        P->next = nullptr;
+    } else {
+        adr_parent3 q = L.first;
+        while (q->next != nullptr && q->next != P) {
+            q = q->next;
+        }
+        if (q->next == P) {
+            q->next = P->next;
+            P->next = nullptr;
+        }
+    }
+    delete P;
 }
 
 void print_list_parent3(List_parent3 L, bool all) {

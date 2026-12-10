@@ -34,6 +34,7 @@ void delete_first_child3(adr_parent3 &R, adr_child3 &P){
     P = R->child;
     R->child = P->next;
     P->next = nullptr;
+    delete P;
 }
 
 void delete_last_child3(adr_parent3 &R, adr_child3 &P){
@@ -52,6 +53,7 @@ void delete_last_child3(adr_parent3 &R, adr_child3 &P){
         P = q->next;
         q->next = nullptr;
     }
+    delete P;
 }
 void delete_child3(adr_parent3 &R, adr_child3 &P){
         if (R == nullptr || R->child == nullptr || P == nullptr) {
@@ -72,6 +74,7 @@ void delete_child3(adr_parent3 &R, adr_child3 &P){
             P = nullptr;
         }
     }
+    delete P;
 }
 
 void print_list_child3(adr_parent3 R, bool all){
