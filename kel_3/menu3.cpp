@@ -33,6 +33,7 @@ void menu_3(List_parent3 &L_p3) {
         switch (pilihan) {
 
         case 1:
+
             cout << "\n=== INSERT PARENT ===\n";
 
             cout << "ID Penumpang: ";
@@ -58,6 +59,7 @@ void menu_3(List_parent3 &L_p3) {
             insert_last_parent3(L_p3, P_p3);
 
             cout << "Parent berhasil ditambahkan.\n";
+
             break;
 
         case 2:
