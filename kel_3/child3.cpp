@@ -87,6 +87,8 @@ void print_list_child3(adr_parent3 R, bool all){
         print_data(q->info, all);
         q = q->next;
     }
+    cin.ignore(); // Clear the input buffer after printing the list
+    cin.get(); // Wait for user input before returning to the menu
 }
 
 adr_child3 find_element_child3(adr_parent3 R, info_child3 x){
