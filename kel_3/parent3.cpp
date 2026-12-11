@@ -8,7 +8,6 @@ adr_parent3 alokasi_parent3(info_parent3 x) {
     adr_parent3 p = new elm_parent3;
     p->info.id_penumpang = x.id_penumpang;
     p->info.nama_penumpang = x.nama_penumpang;
-    p->info.kelamin = x.kelamin;
     p->info.umur = x.umur;
     p->info.nomor_kursi = x.nomor_kursi;
     p->info.kelas = x.kelas;

@@ -23,7 +23,6 @@ struct info_child2{
 struct info_parent3{
     string id_penumpang;
     string nama_penumpang;
-    string kelamin;
     int umur;
     string nomor_kursi;
     string kelas;
