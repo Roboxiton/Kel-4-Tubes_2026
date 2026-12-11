@@ -57,9 +57,7 @@ void menu_3(List_parent3 &L_p3) {
         cout << "8. Delete PARENT\n";
             break;
         case 9:
-            cout << "\n=== PRINT ALL ===\n";
-
-            print_list_parent3(L_p3, true);
+        cout << "9. Print All\n";
             break;
         case 0:
             cout << "Kembali ke menu utama.\n";
