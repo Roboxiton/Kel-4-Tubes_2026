@@ -1,5 +1,6 @@
 #include "tipe_data.h"
 
+
 void print_data(info_parent3 x, bool all){
     cout << "ID Penumpang : " << x.id << endl;
     if (all){
@@ -28,6 +29,6 @@ void terima_data(info_child3 &x, bool all){
 void terima_data(info_child3 &x, bool all){
     cout << "Masukkan ID Bagasi: ";
     getline(cin >> ws, x.id);
-}
+
 
 

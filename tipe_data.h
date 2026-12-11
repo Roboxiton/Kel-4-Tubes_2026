@@ -21,14 +21,19 @@ struct info_child2{
 };
 
 struct info_parent3{
-    string id;
+    string id_penumpang;
     string nama_penumpang;
+    string kelamin;
+    int umur;
     string nomor_kursi;
     string kelas;
 };
 
 struct info_child3{
-    string id;
+    string id_bagasi;
+    float berat_bagasi;
+    string jenis_bagasi;
+    string deskripsi_bagasi;
 };
 
 void print_data(info_parent1 x, bool all);
